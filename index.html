@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Pembayaran Yuran – PKS Sesi II 2026/2027</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <style>
+    /* ════════════════════════════════════════════════════════════════
+       IBM Carbon Design System — g100 (Black) Theme Tokens
+       Ref: https://carbondesignsystem.com/elements/color/tokens/
+    ════════════════════════════════════════════════════════════════ */
+    :root {
+      /* Background */
+      --cds-background:          #161616;
+      --cds-background-hover:    #262626;
+      --cds-layer-01:            #262626;
+      --cds-layer-02:            #393939;
+      --cds-layer-03:            #525252;
+      --cds-layer-accent-01:     #393939;
+
+      /* Text — all pass AA (4.5:1) on g100 backgrounds */
+      --cds-text-primary:        #f4f4f4;
+      --cds-text-secondary:      #c6c6c6;
+      --cds-text-placeholder:    #6f6f6f;
+      --cds-text-on-color:       #ffffff;
+      --cds-text-on-color-disabled: #8d8d8d;
+      --cds-text-inverse:        #161616;
+
+      /* Interactive / Brand */
+      --cds-interactive:         #4589ff;
+      --cds-link-primary:        #78a9ff;
+      --cds-focus:               #ffffff;
+      --cds-brand-01:            #0f62fe;
+
+      /* Support */
+      --cds-support-success:     #42be65;
+      --cds-support-warning:     #f1c21b;
+      --cds-support-error:       #fa4d56;
+      --cds-support-info:        #4589ff;
+
+      /* Support backgrounds (layer-tinted) */
+      --cds-support-success-bg:  #071908;
+      --cds-support-warning-bg:  #302400;
+      --cds-support-error-bg:    #2d0709;
+      --cds-support-info-bg:     #001d6c;
+
+      /* Border */
+      --cds-border-subtle-01:    #393939;
+      --cds-border-subtle-02:    #525252;
+      --cds-border-strong-01:    #6f6f6f;
+      --cds-border-inverse:      #f4f4f4;
+
+      /* Button fills */
+      --cds-button-primary:      #0f62fe;
+      --cds-button-primary-hover:#0353e9;
+      --cds-button-secondary:    #6f6f6f;
+      --cds-button-danger:       #da1e28;
+
+      /* Tag colors */
+      --cds-tag-green-bg:        #071908;
+      --cds-tag-green-text:      #42be65;
+      --cds-tag-orange-bg:       #302400;
+      --cds-tag-orange-text:     #f1c21b;
+      --cds-tag-red-bg:          #2d0709;
+      --cds-tag-red-text:        #ff8389;
+
+      /* Typography — IBM Carbon type scale */
+      --cds-label-01:            11px;
+      --cds-label-02:            12px;
+      --cds-body-compact-01:     14px;
+      --cds-body-compact-02:     16px;
+      --cds-body-01:             14px;
+      --cds-heading-compact-01:  14px;
+      --cds-heading-01:          16px;
+      --cds-heading-02:          20px;
+      --cds-heading-03:          24px;
+      --cds-heading-04:          28px;
+      --cds-display-01:          42px;
+
+      /* Spacing — Carbon 8px grid */
+      --cds-spacing-01: 2px;
+      --cds-spacing-02: 4px;
+      --cds-spacing-03: 8px;
+      --cds-spacing-04: 12px;
+      --cds-spacing-05: 16px;
+      --cds-spacing-06: 24px;
+      --cds-spacing-07: 32px;
+      --cds-spacing-08: 40px;
+      --cds-spacing-09: 48px;
+
+      /* Radius — Carbon uses 0 for most UI, 2px for tags/pills */
+      --cds-radius-sm: 2px;
+      --cds-radius-md: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--cds-background);
+      color: var(--cds-text-primary);
+      font-size: var(--cds-body-compact-01);
+      line-height: 1.5;
+    }
+
+    /* ── Shell Header (Carbon UI Shell) ───────────────────────────── */
+    .cds-shell-header {
+      background: #000000;
+      border-bottom: 1px solid var(--cds-border-subtle-01);
+      display: flex;
+      align-items: center;
+      height: 48px;
+      padding: 0 var(--cds-spacing-05);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .cds-shell-name {
+      display: flex;
+      align-items: center;
+      gap: var(--cds-spacing-04);
+      text-decoration: none;
+    }
+    .cds-logo-mark {
+      height: 36px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+      /* white bg so the logo is readable on the black header */
+      background: #fff;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+    .cds-shell-product {
+      font-size: var(--cds-heading-compact-01);
+      font-weight: 600;
+      color: var(--cds-text-primary);
+      white-space: nowrap;
+    }
+    .cds-shell-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--cds-border-subtle-01);
+      margin: 0 var(--cds-spacing-05);
+    }
+    .cds-shell-subtitle {
+      font-size: var(--cds-label-02);
+      color: var(--cds-text-secondary);
+      white-space: nowrap;
+    }
+    .cds-shell-spacer { flex: 1; }
+    .cds-shell-badge {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-secondary);
+      border: 1px solid var(--cds-border-subtle-02);
+      padding: 2px 10px;
+      border-radius: var(--cds-radius-sm);
+      white-space: nowrap;
+    }
+
+    /* ── Page Header (Carbon PageHeader) ──────────────────────────── */
+    .cds-page-header {
+      background: var(--cds-layer-01);
+      border-bottom: 1px solid var(--cds-border-subtle-01);
+      padding: var(--cds-spacing-05) var(--cds-spacing-07);
+    }
+    .cds-page-header-eyebrow {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: var(--cds-spacing-02);
+    }
+    .cds-page-header-title {
+      font-size: var(--cds-heading-04);
+      font-weight: 300;
+      color: var(--cds-text-primary);
+      line-height: 1.2;
+    }
+    .cds-page-header-title strong { font-weight: 600; }
+
+    /* ── Main layout ──────────────────────────────────────────────── */
+    .cds-main { max-width: 1584px; margin: 0 auto; padding: var(--cds-spacing-06) var(--cds-spacing-07) var(--cds-spacing-09); }
+
+    /* ── Loader ───────────────────────────────────────────────────── */
+    #loader {
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--cds-text-secondary);
+      font-size: var(--cds-body-compact-02);
+    }
+    .cds-loading {
+      width: 40px; height: 40px;
+      border: 3px solid var(--cds-border-subtle-02);
+      border-top-color: var(--cds-interactive);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin: 0 auto var(--cds-spacing-05);
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #content { display: none; }
+
+    /* ── Error banner ─────────────────────────────────────────────── */
+    .cds-inline-notification {
+      background: var(--cds-support-error-bg);
+      border-left: 3px solid var(--cds-support-error);
+      padding: var(--cds-spacing-05) var(--cds-spacing-06);
+      margin-bottom: var(--cds-spacing-06);
+      font-size: var(--cds-body-compact-01);
+      color: var(--cds-text-primary);
+    }
+    .cds-inline-notification code {
+      background: rgba(255,255,255,.08);
+      padding: 1px 5px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+    }
+
+    /* ── Section label ────────────────────────────────────────────── */
+    .cds-section-label {
+      font-size: var(--cds-label-01);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: var(--cds-text-secondary);
+      margin: 0 0 var(--cds-spacing-04);
+      display: flex;
+      align-items: center;
+      gap: var(--cds-spacing-04);
+    }
+    .cds-section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--cds-border-subtle-01);
+    }
+
+    /* ── Stat tiles (Carbon Tile) ─────────────────────────────────── */
+    .cds-stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1px;
+      background: var(--cds-border-subtle-01);
+      border: 1px solid var(--cds-border-subtle-01);
+      margin-bottom: var(--cds-spacing-07);
+    }
+    .cds-tile {
+      background: var(--cds-layer-01);
+      padding: var(--cds-spacing-05) var(--cds-spacing-06);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cds-spacing-02);
+    }
+    .cds-tile-label {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .cds-tile-value {
+      font-size: var(--cds-display-01);
+      font-weight: 300;
+      color: var(--cds-text-primary);
+      line-height: 1;
+    }
+    .cds-tile-value.green { color: var(--cds-support-success); }
+    .cds-tile-value.yellow { color: var(--cds-support-warning); }
+    .cds-tile-value.red { color: var(--cds-support-error); }
+    .cds-tile-value.blue { color: var(--cds-interactive); }
+    .cds-tile-sub {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-placeholder);
+      margin-top: var(--cds-spacing-01);
+    }
+    .cds-tile-trend {
+      font-size: var(--cds-label-02);
+      color: var(--cds-text-secondary);
+      margin-top: auto;
+      padding-top: var(--cds-spacing-04);
+      border-top: 1px solid var(--cds-border-subtle-01);
+    }
+
+    /* ── Fee progress tiles ───────────────────────────────────────── */
+    .cds-fee-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: var(--cds-spacing-05);
+      margin-bottom: var(--cds-spacing-07);
+    }
+    .cds-fee-tile {
+      background: var(--cds-layer-01);
+      border: 1px solid var(--cds-border-subtle-01);
+      padding: var(--cds-spacing-05) var(--cds-spacing-06);
+    }
+    .cds-fee-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--cds-spacing-04);
+    }
+    .cds-fee-name { font-size: var(--cds-heading-compact-01); font-weight: 600; color: var(--cds-text-primary); }
+    .cds-fee-rate {
+      font-size: var(--cds-label-01);
+      background: var(--cds-support-info-bg);
+      color: var(--cds-link-primary);
+      border: 1px solid var(--cds-interactive);
+      padding: 2px 8px;
+    }
+    .cds-fee-pct { font-size: 28px; font-weight: 300; color: var(--cds-text-primary); margin-bottom: var(--cds-spacing-02); }
+    .cds-fee-det { font-size: var(--cds-label-01); color: var(--cds-text-secondary); margin-bottom: var(--cds-spacing-04); }
+    .cds-fee-amt { font-size: var(--cds-label-02); color: var(--cds-support-success); margin-bottom: var(--cds-spacing-04); }
+    .cds-progress-track {
+      height: 4px;
+      background: var(--cds-border-subtle-02);
+      width: 100%;
+    }
+    .cds-progress-fill {
+      height: 100%;
+      background: var(--cds-interactive);
+      transition: width .6s ease;
+    }
+
+    /* ── Charts grid ──────────────────────────────────────────────── */
+    .cds-charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--cds-spacing-05);
+      margin-bottom: var(--cds-spacing-07);
+    }
+    .cds-chart-tile {
+      background: var(--cds-layer-01);
+      border: 1px solid var(--cds-border-subtle-01);
+      padding: var(--cds-spacing-05) var(--cds-spacing-06);
+    }
+    .cds-chart-title {
+      font-size: var(--cds-label-02);
+      font-weight: 600;
+      color: var(--cds-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: var(--cds-spacing-05);
+    }
+    .cds-chart-tile canvas { display: block; }
+
+    /* ── Modular Tab Navigation (Carbon Tabs) ─────────────────────── */
+    .cds-tabs-container { margin-bottom: 0; }
+    .cds-tab-list {
+      display: flex;
+      border-bottom: 1px solid var(--cds-border-subtle-01);
+      overflow-x: auto;
+      gap: 0;
+    }
+    .cds-tab-list::-webkit-scrollbar { height: 2px; background: transparent; }
+    .cds-tab-btn {
+      display: flex;
+      align-items: center;
+      gap: var(--cds-spacing-03);
+      padding: 0 var(--cds-spacing-06);
+      height: 40px;
+      font-size: var(--cds-body-compact-01);
+      font-weight: 400;
+      color: var(--cds-text-secondary);
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color .1s, background .1s;
+      outline: none;
+    }
+    .cds-tab-btn:hover { background: var(--cds-background-hover); color: var(--cds-text-primary); }
+    .cds-tab-btn[aria-selected="true"] {
+      color: var(--cds-text-primary);
+      border-bottom-color: var(--cds-interactive);
+      font-weight: 600;
+      background: var(--cds-layer-01);
+    }
+    .cds-tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 20px;
+      height: 16px;
+      padding: 0 5px;
+      font-size: var(--cds-label-01);
+      font-weight: 700;
+      background: var(--cds-layer-02);
+      color: var(--cds-text-secondary);
+      border-radius: 20px;
+    }
+    .cds-tab-btn[aria-selected="true"] .cds-tab-count { background: var(--cds-interactive); color: #fff; }
+
+    /* ── Filter bar ───────────────────────────────────────────────── */
+    .cds-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--cds-spacing-04);
+      align-items: center;
+      background: var(--cds-layer-01);
+      border: 1px solid var(--cds-border-subtle-01);
+      border-top: none;
+      padding: var(--cds-spacing-04) var(--cds-spacing-05);
+      margin-bottom: 0;
+    }
+    .cds-search-input, .cds-select {
+      background: var(--cds-layer-02);
+      border: none;
+      border-bottom: 1px solid var(--cds-border-strong-01);
+      color: var(--cds-text-primary);
+      font-size: var(--cds-body-compact-01);
+      font-family: inherit;
+      padding: 7px var(--cds-spacing-04);
+      outline: none;
+      transition: border-color .1s;
+    }
+    .cds-search-input { flex: 1; min-width: 220px; }
+    .cds-select { min-width: 160px; cursor: pointer; }
+    .cds-search-input:focus, .cds-select:focus {
+      border-bottom-color: var(--cds-interactive);
+      box-shadow: 0 1px 0 var(--cds-interactive);
+    }
+    .cds-search-input::placeholder { color: var(--cds-text-placeholder); }
+    .cds-select option { background: var(--cds-layer-02); }
+    .cds-result-label {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-secondary);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+
+    /* ── Data Table ───────────────────────────────────────────────── */
+    .cds-data-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--cds-border-subtle-01);
+      border-top: none;
+    }
+    .cds-data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--cds-body-compact-01);
+    }
+    .cds-data-table thead th {
+      background: var(--cds-layer-02);
+      color: var(--cds-text-secondary);
+      font-size: var(--cds-label-01);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      padding: var(--cds-spacing-04) var(--cds-spacing-05);
+      text-align: left;
+      border-bottom: 1px solid var(--cds-border-strong-01);
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    .cds-data-table tbody tr {
+      border-bottom: 1px solid var(--cds-border-subtle-01);
+      transition: background .1s;
+    }
+    .cds-data-table tbody tr:hover { background: var(--cds-background-hover); }
+    .cds-data-table tbody td {
+      padding: var(--cds-spacing-04) var(--cds-spacing-05);
+      color: var(--cds-text-primary);
+      vertical-align: middle;
+    }
+    .cds-data-table td.mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--cds-text-secondary);
+    }
+
+    /* ── Tags / Badges (Carbon Tag) ───────────────────────────────── */
+    .cds-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      font-size: var(--cds-label-01);
+      font-weight: 500;
+      border-radius: 20px;
+      white-space: nowrap;
+      letter-spacing: .2px;
+    }
+    .cds-tag-green  { background: var(--cds-tag-green-bg);  color: var(--cds-tag-green-text);  border: 1px solid var(--cds-support-success); }
+    .cds-tag-yellow { background: var(--cds-tag-orange-bg); color: var(--cds-tag-orange-text); border: 1px solid #c48f0d; }
+    .cds-tag-red    { background: var(--cds-tag-red-bg);    color: var(--cds-tag-red-text);    border: 1px solid var(--cds-support-error); }
+    .cds-tag-blue   { background: var(--cds-support-info-bg); color: var(--cds-link-primary);  border: 1px solid var(--cds-interactive); }
+
+    /* ── Pagination ───────────────────────────────────────────────── */
+    .cds-pagination {
+      display: flex;
+      align-items: center;
+      gap: var(--cds-spacing-02);
+      padding: var(--cds-spacing-04) var(--cds-spacing-05);
+      background: var(--cds-layer-01);
+      border: 1px solid var(--cds-border-subtle-01);
+      border-top: none;
+      flex-wrap: wrap;
+    }
+    .cds-pg-info {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-secondary);
+      margin-right: var(--cds-spacing-04);
+    }
+    .cds-pg-btn {
+      width: 32px; height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      background: transparent;
+      border: 1px solid var(--cds-border-subtle-02);
+      color: var(--cds-text-primary);
+      font-size: var(--cds-label-02);
+      cursor: pointer;
+      transition: background .1s;
+    }
+    .cds-pg-btn:hover:not(:disabled) { background: var(--cds-background-hover); }
+    .cds-pg-btn.active { background: var(--cds-interactive); border-color: var(--cds-interactive); font-weight: 700; }
+    .cds-pg-btn:disabled { color: var(--cds-text-placeholder); cursor: default; border-color: var(--cds-border-subtle-01); }
+    .cds-pg-ellipsis { color: var(--cds-text-placeholder); padding: 0 4px; font-size: 12px; }
+
+    /* ── Alert Section (Carbon Notification — inline) ─────────────── */
+    .cds-notification-section { margin-bottom: var(--cds-spacing-07); }
+    .cds-notification {
+      background: var(--cds-support-error-bg);
+      border-left: 3px solid var(--cds-support-error);
+      padding: var(--cds-spacing-04) var(--cds-spacing-05);
+      margin-bottom: var(--cds-spacing-03);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--cds-spacing-04);
+    }
+    .cds-notification.warning {
+      background: var(--cds-support-warning-bg);
+      border-left-color: var(--cds-support-warning);
+    }
+    .cds-notification-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+    .cds-notification-body { flex: 1; min-width: 0; }
+    .cds-notification-title {
+      font-size: var(--cds-body-compact-01);
+      font-weight: 600;
+      color: var(--cds-text-primary);
+      margin-bottom: var(--cds-spacing-02);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      user-select: none;
+    }
+    .cds-notification-chevron {
+      font-size: 11px;
+      color: var(--cds-text-secondary);
+      transition: transform .2s;
+    }
+    .cds-notification-title.collapsed .cds-notification-chevron { transform: rotate(-90deg); }
+    .cds-notification-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: var(--cds-spacing-03);
+      margin-top: var(--cds-spacing-04);
+    }
+    .cds-notification-grid.hidden { display: none; }
+    .cds-alert-chip {
+      display: flex;
+      align-items: center;
+      gap: var(--cds-spacing-03);
+      background: var(--cds-layer-01);
+      border: 1px solid var(--cds-border-subtle-02);
+      padding: var(--cds-spacing-03) var(--cds-spacing-04);
+      font-size: 12px;
+    }
+    .cds-alert-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cds-support-error);
+      flex-shrink: 0;
+    }
+    .cds-alert-dot.warning { background: var(--cds-support-warning); }
+    .cds-alert-name { flex: 1; color: var(--cds-text-primary); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cds-alert-prog { color: var(--cds-text-placeholder); white-space: nowrap; }
+    .cds-alert-empty { font-size: var(--cds-label-02); color: var(--cds-support-success); padding: var(--cds-spacing-03) 0; }
+
+    /* ── Last updated ─────────────────────────────────────────────── */
+    .cds-last-updated {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-placeholder);
+      text-align: right;
+      margin-bottom: var(--cds-spacing-05);
+    }
+
+    /* ── File upload panel (GitHub Pages fallback) ───────────────── */
+    #upload-panel {
+      background: var(--cds-layer-01);
+      border: 1px solid var(--cds-border-subtle-01);
+      border-left: 3px solid var(--cds-interactive);
+      padding: var(--cds-spacing-06);
+      margin-bottom: var(--cds-spacing-06);
+    }
+    #upload-panel h3 {
+      font-size: var(--cds-heading-compact-01);
+      font-weight: 600;
+      color: var(--cds-text-primary);
+      margin-bottom: var(--cds-spacing-03);
+    }
+    #upload-panel p {
+      font-size: var(--cds-body-compact-01);
+      color: var(--cds-text-secondary);
+      margin-bottom: var(--cds-spacing-05);
+      line-height: 1.6;
+    }
+    #upload-panel code {
+      background: var(--cds-layer-02);
+      padding: 1px 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 12px;
+      color: var(--cds-link-primary);
+    }
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: var(--cds-spacing-04);
+      margin-bottom: var(--cds-spacing-05);
+    }
+    .upload-slot {
+      background: var(--cds-layer-02);
+      border: 1px dashed var(--cds-border-strong-01);
+      padding: var(--cds-spacing-04) var(--cds-spacing-05);
+      display: flex;
+      flex-direction: column;
+      gap: var(--cds-spacing-02);
+    }
+    .upload-slot label {
+      font-size: var(--cds-label-01);
+      font-weight: 600;
+      color: var(--cds-text-secondary);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+    .upload-slot input[type="file"] {
+      font-size: 12px;
+      color: var(--cds-text-secondary);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+    .upload-slot .upload-status {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-placeholder);
+      min-height: 14px;
+    }
+    .upload-slot .upload-status.ok   { color: var(--cds-support-success); }
+    .upload-slot .upload-status.err  { color: var(--cds-support-error); }
+    #btn-load-files {
+      background: var(--cds-brand-01);
+      color: #fff;
+      border: none;
+      padding: 10px 24px;
+      font-size: var(--cds-body-compact-01);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    #btn-load-files:hover { background: var(--cds-button-primary-hover); }
+    #btn-load-files:disabled { background: var(--cds-layer-03); color: var(--cds-text-placeholder); cursor: default; }
+
+    /* ── Export button ────────────────────────────────────────────── */
+    .cds-export-bar {
+      display: flex;
+      align-items: center;
+      gap: var(--cds-spacing-04);
+      flex-wrap: wrap;
+      padding: var(--cds-spacing-04) var(--cds-spacing-05);
+      background: var(--cds-layer-01);
+      border: 1px solid var(--cds-border-subtle-01);
+      border-top: none;
+    }
+    .cds-btn-export {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--cds-support-error-bg);
+      border: 1px solid var(--cds-support-error);
+      color: var(--cds-tag-red-text);
+      padding: 7px 16px;
+      font-size: var(--cds-body-compact-01);
+      font-family: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .15s;
+    }
+    .cds-btn-export:hover { background: #3d0a0d; }
+    .cds-export-info {
+      font-size: var(--cds-label-01);
+      color: var(--cds-text-placeholder);
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ IBM Carbon UI Shell Header ══════════════════════════════════ -->
+<header class="cds-shell-header">
+  <a class="cds-shell-name" href="#">
+    <img class="cds-logo-mark"
+         src="data:image/png;base64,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"
+         alt="Logo Politeknik Kuching Sarawak" />
+    <span class="cds-shell-product">Dashboard Yuran Pelajar</span>
+  </a>
+  <div class="cds-shell-divider"></div>
+  <span class="cds-shell-subtitle">Politeknik Kuching Sarawak</span>
+  <div class="cds-shell-spacer"></div>
+  <span class="cds-shell-badge" id="last-updated" style="border:none;padding:0;color:var(--cds-text-placeholder);font-size:11px"></span>
+  <span class="cds-shell-badge" style="margin-left:var(--cds-spacing-04)">Sesi II: 2026/2027</span>
+</header>
+
+<!-- ══ Page Header ══════════════════════════════════════════════════ -->
+<div class="cds-page-header">
+  <div class="cds-page-header-eyebrow">Politeknik Kuching Sarawak · 93050 Kuching, Sarawak</div>
+  <h1 class="cds-page-header-title">Status <strong>Pembayaran Yuran</strong></h1>
+</div>
+
+<!-- ══ File Upload Panel (GitHub Pages / offline fallback) ══════════ -->
+<div id="upload-panel" style="display:none" class="cds-main">
+  <h3>📂 Muat Naik Fail Data CSV</h3>
+  <p>
+    Dashboard ini berjalan di <strong>GitHub Pages</strong> (atau dibuka terus dari fail).
+    Sila pilih 3 fail CSV anda di bawah, kemudian klik <strong>Muatkan Data</strong>.
+    Fail tidak dihantar ke mana-mana — semua diproses terus di pelayar anda.<br>
+    <small>Fail yang diperlukan: <code>student_data.csv</code> · <code>senarai_pembayaran_ipayment.csv</code> · <code>asrama.csv</code></small>
+  </p>
+  <div class="upload-grid">
+    <div class="upload-slot">
+      <label>1. Data Pelajar</label>
+      <input type="file" id="file-student" accept=".csv,.txt" onchange="markFile('student')" />
+      <span class="upload-status" id="status-student">Belum dipilih</span>
+    </div>
+    <div class="upload-slot">
+      <label>2. Data Pembayaran iPayment</label>
+      <input type="file" id="file-payment" accept=".csv,.txt" onchange="markFile('payment')" />
+      <span class="upload-status" id="status-payment">Belum dipilih</span>
+    </div>
+    <div class="upload-slot">
+      <label>3. Senarai Pelajar Asrama</label>
+      <input type="file" id="file-asrama"  accept=".csv,.txt" onchange="markFile('asrama')" />
+      <span class="upload-status" id="status-asrama">Belum dipilih</span>
+    </div>
+  </div>
+  <button id="btn-load-files" disabled onclick="loadFromFiles()">Muatkan Data →</button>
+</div>
+
+<main class="cds-main">
+  <div id="loader">
+    <div class="cds-loading"></div>
+    Memuatkan data pelajar dan pembayaran…
+  </div>
+  <div id="error-area"></div>
+
+  <div id="content">
+
+    <!-- ══ SECTION: Overview ════════════════════════════════════════ -->
+    <div id="overview" style="padding-top: var(--cds-spacing-07)">
+      <p class="cds-section-label">Ringkasan Keseluruhan</p>
+
+      <div class="cds-stat-grid">
+        <div class="cds-tile">
+          <span class="cds-tile-label">Jumlah Pelajar</span>
+          <span class="cds-tile-value blue"  id="c-total">–</span>
+          <span class="cds-tile-sub">Semua program</span>
+        </div>
+        <div class="cds-tile">
+          <span class="cds-tile-label">Bayar Penuh (3 Yuran)</span>
+          <span class="cds-tile-value green" id="c-fullpaid">–</span>
+          <span class="cds-tile-sub" id="c-fullpaid-pct">–</span>
+        </div>
+        <div class="cds-tile">
+          <span class="cds-tile-label">Bayar Sebahagian</span>
+          <span class="cds-tile-value yellow" id="c-partial">–</span>
+          <span class="cds-tile-sub" id="c-partial-pct">–</span>
+        </div>
+        <div class="cds-tile">
+          <span class="cds-tile-label">Belum Bayar Langsung</span>
+          <span class="cds-tile-value red"   id="c-unpaid">–</span>
+          <span class="cds-tile-sub" id="c-unpaid-pct">–</span>
+        </div>
+        <div class="cds-tile">
+          <span class="cds-tile-label">Pelajar Asrama (Daftar)</span>
+          <span class="cds-tile-value blue"  id="c-asrama-total">–</span>
+          <span class="cds-tile-sub">Pelajar bermastautin asrama</span>
+        </div>
+        <div class="cds-tile">
+          <span class="cds-tile-label">Asrama — Sudah Bayar</span>
+          <span class="cds-tile-value green" id="c-asrama-paid">–</span>
+          <span class="cds-tile-sub" id="c-asrama-paid-pct">–</span>
+        </div>
+        <div class="cds-tile">
+          <span class="cds-tile-label">Asrama — Belum Bayar</span>
+          <span class="cds-tile-value red"   id="c-asrama-unpaid">–</span>
+          <span class="cds-tile-sub" id="c-asrama-unpaid-pct">–</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: Fee Status ═══════════════════════════════════════ -->
+    <div id="fees" style="padding-top: var(--cds-spacing-07)">
+      <p class="cds-section-label">Status Kutipan Setiap Yuran Utama</p>
+
+      <div class="cds-fee-grid">
+        <div class="cds-fee-tile">
+          <div class="cds-fee-header">
+            <span class="cds-fee-name">Yuran Pengajian</span>
+            <span class="cds-fee-rate">RM 200</span>
+          </div>
+          <div class="cds-fee-pct"  id="f-peng-pct">–</div>
+          <div class="cds-fee-det"  id="f-peng-det">–</div>
+          <div class="cds-progress-track"><div class="cds-progress-fill" id="f-peng-bar" style="width:0%"></div></div>
+        </div>
+        <div class="cds-fee-tile">
+          <div class="cds-fee-header">
+            <span class="cds-fee-name">Yuran Asrama</span>
+            <span class="cds-fee-rate" style="background:var(--cds-support-success-bg);color:var(--cds-support-success);border-color:var(--cds-support-success)">Pelajar Asrama Sahaja</span>
+          </div>
+          <div class="cds-fee-pct"  id="f-asrama-pct">–</div>
+          <div class="cds-fee-det"  id="f-asrama-det">–</div>
+          <div class="cds-progress-track"><div class="cds-progress-fill" id="f-asrama-bar" style="width:0%;background:var(--cds-support-success)"></div></div>
+        </div>
+        <div class="cds-fee-tile">
+          <div class="cds-fee-header">
+            <span class="cds-fee-name">Yuran SAKP</span>
+            <span class="cds-fee-rate">RM 50</span>
+          </div>
+          <div class="cds-fee-pct"  id="f-sakp-pct">–</div>
+          <div class="cds-fee-det"  id="f-sakp-det">–</div>
+          <div class="cds-progress-track"><div class="cds-progress-fill" id="f-sakp-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: Analytics ════════════════════════════════════════ -->
+    <div id="analytics" style="padding-top: var(--cds-spacing-03)">
+      <p class="cds-section-label">Carta Analitik</p>
+
+      <div class="cds-charts-grid">
+        <div class="cds-chart-tile">
+          <div class="cds-chart-title">Status Pembayaran Pelajar</div>
+          <canvas id="chart-status" height="220"></canvas>
+        </div>
+        <div class="cds-chart-tile">
+          <div class="cds-chart-title">Bayar Mengikut Yuran (Pengajian &amp; SAKP)</div>
+          <canvas id="chart-fees" height="220"></canvas>
+        </div>
+        <div class="cds-chart-tile">
+          <div class="cds-chart-title">Status Bayaran Yuran Asrama (Pelajar Asrama)</div>
+          <canvas id="chart-fee-pie" height="220"></canvas>
+        </div>
+        <div class="cds-chart-tile">
+          <div class="cds-chart-title">Bayar Penuh Mengikut Program</div>
+          <canvas id="chart-prog" height="220"></canvas>
+        </div>
+        <div class="cds-chart-tile">
+          <div class="cds-chart-title">Status Asrama — Bayar vs Belum Bayar Mengikut Program</div>
+          <canvas id="chart-asrama-prog" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: Alert Banners ════════════════════════════════════ -->
+    <div id="alerts" style="padding-top: var(--cds-spacing-03)">
+      <p class="cds-section-label">Amaran Tunggakan</p>
+
+      <div class="cds-notification-section">
+        <!-- Belum Bayar -->
+        <div class="cds-notification">
+          <span class="cds-notification-icon">⬤</span>
+          <div class="cds-notification-body">
+            <div class="cds-notification-title" id="alert-toggle-unpaid" onclick="toggleAlert('unpaid')">
+              <span id="alert-title-unpaid">Pelajar Belum Bayar Langsung</span>
+              <span class="cds-notification-chevron" id="alert-chevron-unpaid">▼</span>
+            </div>
+            <div class="cds-notification-grid" id="alert-grid-unpaid">
+              <span class="cds-alert-empty">Memuatkan…</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sebahagian -->
+        <div class="cds-notification warning">
+          <span class="cds-notification-icon">◑</span>
+          <div class="cds-notification-body">
+            <div class="cds-notification-title" id="alert-toggle-partial" onclick="toggleAlert('partial')">
+              <span id="alert-title-partial">Pelajar Bayar Sebahagian</span>
+              <span class="cds-notification-chevron" id="alert-chevron-partial">▼</span>
+            </div>
+            <div class="cds-notification-grid" id="alert-grid-partial">
+              <span class="cds-alert-empty">Memuatkan…</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ SECTION: Student List ══════════════════════════════════════ -->
+    <div id="students" style="padding-top: var(--cds-spacing-03)">
+      <p class="cds-section-label">Senarai Status Pembayaran Pelajar</p>
+
+      <!-- Carbon Tabs -->
+      <div class="cds-tabs-container">
+        <div class="cds-tab-list" role="tablist" aria-label="Tapis Status Pelajar">
+          <button class="cds-tab-btn" id="tab-all"     role="tab" aria-selected="true"  onclick="setTab('all')">
+            Semua Pelajar <span class="cds-tab-count" id="tab-count-all">–</span>
+          </button>
+          <button class="cds-tab-btn" id="tab-paid"    role="tab" aria-selected="false" onclick="setTab('paid')">
+            Bayar Penuh <span class="cds-tab-count" id="tab-count-paid">–</span>
+          </button>
+          <button class="cds-tab-btn" id="tab-partial" role="tab" aria-selected="false" onclick="setTab('partial')">
+            Sebahagian <span class="cds-tab-count" id="tab-count-partial">–</span>
+          </button>
+          <button class="cds-tab-btn" id="tab-unpaid"  role="tab" aria-selected="false" onclick="setTab('unpaid')">
+            Belum Bayar <span class="cds-tab-count" id="tab-count-unpaid">–</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Toolbar / Filters -->
+      <div class="cds-toolbar">
+        <input class="cds-search-input" type="text" id="search"
+          placeholder="🔍  Cari No. Matrik / No. IC / Nama Pelajar…"
+          oninput="applyFilter()" />
+        <select class="cds-select" id="filter-prog" onchange="applyFilter()">
+          <option value="">Semua Program</option>
+        </select>
+        <select class="cds-select" id="filter-status" onchange="applyFilter()">
+          <option value="">Semua Status</option>
+          <option value="Bayar Penuh">Bayar Penuh</option>
+          <option value="Sebahagian">Sebahagian</option>
+          <option value="Belum Bayar">Belum Bayar</option>
+        </select>
+        <span class="cds-result-label" id="result-count"></span>
+      </div>
+
+      <!-- Export bar -->
+      <div class="cds-export-bar">
+        <button class="cds-btn-export" onclick="exportUnpaid()">
+          ⬇ Jana &amp; Muat Turun Senarai Belum Bayar (CSV)
+        </button>
+        <span class="cds-export-info" id="export-info"></span>
+      </div>
+
+      <!-- Data Table -->
+      <div class="cds-data-table-wrap">
+        <table class="cds-data-table" id="student-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>No. Matrik</th>
+              <th>No. IC</th>
+              <th>Nama Pelajar</th>
+              <th>Program</th>
+              <th style="text-align:center">Pengajian</th>
+              <th style="text-align:center">Asrama</th>
+              <th style="text-align:center">SAKP</th>
+              <th style="text-align:center">Status</th>
+            </tr>
+          </thead>
+          <tbody id="tbl-body"></tbody>
+        </table>
+      </div>
+
+      <!-- Pagination -->
+      <div class="cds-pagination" id="pagination"></div>
+    </div><!-- /students -->
+
+    <div class="cds-last-updated" id="last-updated-bottom"></div>
+
+  </div><!-- /content -->
+</main>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  CONFIG
+// ═══════════════════════════════════════════════════════════════════
+const STUDENT_CSV = 'student_data.csv';
+const PAYMENT_CSV = 'senarai_pembayaran_ipayment.csv';
+const ASRAMA_CSV  = 'asrama.csv';
+
+const CODE_PENGAJIAN = 'S00017';
+const CODE_ASRAMA    = 'S00019';
+const CODE_SAKP      = 'S03073';
+
+const PER_PAGE = 25;
+
+// ═══════════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════════
+let allRows   = [];
+let filtered  = [];
+let curPage   = 1;
+let charts    = {};
+let curTab    = 'all';
+let asramaSet = new Set(); // ICs of students who stay in asrama
+
+// ═══════════════════════════════════════════════════════════════════
+//  CSV PARSER
+// ═══════════════════════════════════════════════════════════════════
+function parseCSV(text, skipRows) {
+  skipRows = skipRows || 0;
+  // Split and strip blank lines for header detection, but keep data lines
+  const all = text.split(/\r?\n/);
+
+  // Find the actual header row: first non-empty row after skipRows
+  let headerIdx = -1;
+  let skipped = 0;
+  for (let i = 0; i < all.length; i++) {
+    if (all[i].trim() === '') continue;
+    if (skipped < skipRows) { skipped++; continue; }
+    headerIdx = i;
+    break;
+  }
+  if (headerIdx < 0) return [];
+
+  const headers = splitLine(all[headerIdx]);
+  const rows = [];
+  for (let i = headerIdx + 1; i < all.length; i++) {
+    if (all[i].trim() === '') continue;
+    const vals = splitLine(all[i]);
+    const obj  = {};
+    headers.forEach((h, idx) => {
+      obj[h.replace(/^"|"$/g, '').trim()] = (vals[idx] || '').replace(/^"|"$/g, '').trim();
+    });
+    if (Object.values(obj).some(v => v !== '')) rows.push(obj);
+  }
+  return rows;
+}
+
+// Auto-detect header row for CSVs with leading title rows (like student_data.csv)
+function parseCSVAuto(text) {
+  const lines = text.split(/\r?\n/);
+  // Find the first row that looks like a header:
+  // ≥ 3 non-empty cells AND first cell is not a plain number (i.e. not a data row)
+  for (let i = 0; i < Math.min(10, lines.length); i++) {
+    if (lines[i].trim() === '') continue;
+    const cells = splitLine(lines[i]).map(c => c.replace(/^"|"$/g, '').trim());
+    const nonEmpty = cells.filter(c => c !== '').length;
+    if (nonEmpty >= 3 && isNaN(cells[0])) {
+      // Slice from this line onwards and parse normally
+      return parseCSV(lines.slice(i).join('\n'));
+    }
+  }
+  return parseCSV(text); // fallback: parse as-is
+}
+
+function splitLine(line) {
+  const result = []; let cur = ''; let inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') { inQ = !inQ; continue; }
+    if (ch === ',' && !inQ) { result.push(cur); cur = ''; continue; }
+    cur += ch;
+  }
+  result.push(cur);
+  return result;
+}
+
+function extractCode(perkhidmatan) {
+  const m = (perkhidmatan || '').match(/^(S\d+)/);
+  return m ? m[1] : '';
+}
+
+function extractIC(raw) {
+  if (!raw) return '';
+  const digits = raw.replace(/\D/g, '');
+  return digits.slice(0, 12);
+}
+
+function normIC(ic) {
+  return extractIC((ic || '').replace(/[-\s]/g, ''));
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  CSV FILE LOADING — auto-detect environment
+// ═══════════════════════════════════════════════════════════════════
+// Stored text from file-picker (GitHub Pages mode)
+const uploadedFiles = { student: null, payment: null, asrama: null };
+
+function isGitHubPages() {
+  // GitHub Pages serves from github.io OR file:// protocol (direct open)
+  const h = location.hostname;
+  return h.endsWith('github.io') || location.protocol === 'file:';
+}
+
+async function loadCSV(filename) {
+  const r = await fetch(filename);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.text();
+}
+
+function readFileAsText(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.onerror = () => reject(new Error('Gagal membaca fail'));
+    reader.readAsText(file, 'UTF-8');
+  });
+}
+
+// Called when user picks a file in the upload panel
+function markFile(key) {
+  const input = document.getElementById('file-' + key);
+  const status = document.getElementById('status-' + key);
+  if (input.files[0]) {
+    uploadedFiles[key] = input.files[0];
+    status.textContent = '✓ ' + input.files[0].name;
+    status.className = 'upload-status ok';
+  }
+  // Enable load button only when all 3 are picked
+  const allPicked = uploadedFiles.student && uploadedFiles.payment && uploadedFiles.asrama;
+  document.getElementById('btn-load-files').disabled = !allPicked;
+}
+
+// Called when user clicks "Muatkan Data" in upload panel
+async function loadFromFiles() {
+  document.getElementById('upload-panel').style.display = 'none';
+  document.getElementById('loader').style.display = 'block';
+  try {
+    const [studText, payText, asramaText] = await Promise.all([
+      readFileAsText(uploadedFiles.student),
+      readFileAsText(uploadedFiles.payment),
+      readFileAsText(uploadedFiles.asrama)
+    ]);
+    processData(studText, payText, asramaText);
+  } catch (e) {
+    showError('Gagal membaca fail yang dimuat naik: ' + e.message);
+  }
+}
+
+function showError(msg) {
+  document.getElementById('loader').style.display = 'none';
+  document.getElementById('error-area').innerHTML =
+    `<div class="cds-inline-notification">${msg}</div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  MAIN ENTRY
+// ═══════════════════════════════════════════════════════════════════
+(async () => {
+  if (isGitHubPages()) {
+    // GitHub Pages / file:// — can't fetch, show upload panel
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('upload-panel').style.display = 'block';
+    return;
+  }
+
+  // Netlify / local server — try fetch
+  const errorArea = document.getElementById('error-area');
+  try {
+    const [studText, payText, asramaText] = await Promise.all([
+      loadCSV(STUDENT_CSV),
+      loadCSV(PAYMENT_CSV),
+      loadCSV(ASRAMA_CSV)
+    ]);
+    processData(studText, payText, asramaText);
+  } catch (e) {
+    // fetch failed — might be GitHub Pages on a custom domain, show upload panel
+    document.getElementById('loader').style.display = 'none';
+    document.getElementById('upload-panel').style.display = 'block';
+  }
+})();
+
+async function processData(studText, payText, asramaText) {
+  const errorArea = document.getElementById('error-area');
+  try {
+    const students    = parseCSVAuto(studText);   // has 2-row title header
+    const payments    = parseCSV(payText);         // standard 1-row header
+    const asramaRows  = parseCSV(asramaText);      // standard 1-row header
+
+    // Debug: log first row keys so mismatches are visible in console
+    if (students[0])   console.log('[student cols]',  Object.keys(students[0]));
+    if (payments[0])   console.log('[payment cols]',  Object.keys(payments[0]));
+    if (asramaRows[0]) console.log('[asrama cols]',   Object.keys(asramaRows[0]));
+
+    // Build set of ICs who are registered asrama residents
+    asramaSet = new Set(
+      asramaRows
+        .map(r => normIC(r['No Kad Pengenalan'] || r['No. Kad Pengenalan'] || r['NoKP'] || ''))
+        .filter(ic => ic.length >= 6)
+    );
+
+    const payMap = {};
+    let totalTxn = 0;
+
+    payments.forEach(p => {
+      const code = extractCode(p['PERKHIDMATAN'] || '');
+      const stat = (p['STATUS TRANSAKSI'] || '').toUpperCase();
+      const targetCodes = [CODE_PENGAJIAN, CODE_ASRAMA, CODE_SAKP];
+
+      if (!targetCodes.includes(code)) return;
+      if (stat !== 'BERJAYA') return;
+
+      const ic = extractIC(p['NO. RUJUKAN AGENSI'] || '');
+      if (!ic || ic.length < 6) return;
+
+      totalTxn++;
+      if (!payMap[ic]) payMap[ic] = { pengajian: false, asrama: false, sakp: false };
+      if (code === CODE_PENGAJIAN) payMap[ic].pengajian = true;
+      if (code === CODE_ASRAMA)    payMap[ic].asrama    = true;
+      if (code === CODE_SAKP)      payMap[ic].sakp      = true;
+    });
+
+    function field(row, ...keys) {
+      for (const k of keys) {
+        if (row[k] !== undefined && row[k] !== '') return row[k];
+      }
+      return '';
+    }
+
+    const studentRows = students.map(s => {
+      // Column names from actual student_data.csv:
+      // Bil, Nama, No KP, No Pend, Kod Kursus, Kelas, Semester, ...
+      const rawIC  = field(s,
+        'No KP', 'No. KP', 'No KP ', 'NoKP', 'No_KP',          // actual col
+        'No_IC', 'No IC', 'no_ic', 'NO_IC', 'IC', 'NoIC', 'Nombor_IC'); // fallbacks
+      const matrik = field(s,
+        'No Pend', 'No. Pend', 'NoPend', 'No_Pend',              // actual col
+        'No_Matrik', 'No. Matrik', 'no_matrik', 'NO_MATRIK',
+        'NoMatrik', 'Matrik', 'No Matrik', 'No_Pendaftaran', 'No. Pendaftaran');
+      const nama   = field(s, 'Nama', 'NAMA', 'nama', 'Nama Pelajar', 'nama_pelajar', 'Name');
+      const prog   = field(s,
+        'Kod Kursus', 'Kod_Kursus', 'KodKursus',                 // actual col
+        'Program', 'program', 'PROGRAM', 'Kod_Program', 'kod_program', 'Programme');
+
+      const ic12     = normIC(rawIC);
+      const paid     = payMap[ic12] || { pengajian: false, asrama: false, sakp: false };
+      const inAsrama = asramaSet.has(ic12);
+
+      // Asrama fee only counts for residents; non-residents = N/A
+      const feesPaid = [
+        paid.pengajian,
+        inAsrama ? paid.asrama : null,
+        paid.sakp
+      ].filter(v => v === true || v === false);
+      const required  = feesPaid.length;
+      const paidCount = feesPaid.filter(Boolean).length;
+
+      const status = paidCount === required ? 'Bayar Penuh'
+                   : paidCount > 0           ? 'Sebahagian'
+                                             : 'Belum Bayar';
+
+      return {
+        matrik, ic: ic12 || rawIC, icRaw: rawIC, nama, program: prog,
+        sesi:      field(s, 'Sesi Semasa', 'Sesi', 'sesi', 'SESI'),
+        pengajian: paid.pengajian,
+        asrama:    inAsrama ? paid.asrama : null,
+        sakp:      paid.sakp,
+        inAsrama,
+        status
+      };
+    }).filter(r => r.nama || r.matrik);
+
+    allRows  = studentRows;
+    filtered = [...allRows];
+
+    // Populate program filter
+    const progs = [...new Set(allRows.map(r => r.program).filter(p => p && p !== '-'))].sort();
+    const sel   = document.getElementById('filter-prog');
+    progs.forEach(p => {
+      const o = document.createElement('option');
+      o.value = p; o.textContent = p; sel.appendChild(o);
+    });
+
+    // Statistics
+    const total           = allRows.length;
+    const fullPaid        = allRows.filter(r => r.status === 'Bayar Penuh').length;
+    const partial         = allRows.filter(r => r.status === 'Sebahagian').length;
+    const unpaid          = allRows.filter(r => r.status === 'Belum Bayar').length;
+    const pengCount       = allRows.filter(r => r.pengajian).length;
+    const asramaResidents = allRows.filter(r => r.inAsrama).length;        // residents only
+    const asramaPaid      = allRows.filter(r => r.asrama === true).length; // paid among residents
+    const asramaUnpaid    = asramaResidents - asramaPaid;
+    const sakpCount       = allRows.filter(r => r.sakp).length;
+
+    setText('c-total',        total);
+    setText('c-fullpaid',     fullPaid);
+    setText('c-fullpaid-pct', pct(fullPaid, total));
+    setText('c-partial',      partial);
+    setText('c-partial-pct',  pct(partial, total));
+    setText('c-unpaid',       unpaid);
+    setText('c-unpaid-pct',   pct(unpaid, total));
+    setText('c-asrama-total',      asramaResidents);
+    setText('c-asrama-paid',       asramaPaid);
+    setText('c-asrama-paid-pct',   pct(asramaPaid,   asramaResidents, 'pelajar asrama'));
+    setText('c-asrama-unpaid',     asramaUnpaid);
+    setText('c-asrama-unpaid-pct', pct(asramaUnpaid, asramaResidents, 'pelajar asrama'));
+    setText('c-txn',               totalTxn);
+
+    // Fee cards — asrama denominator = residents, not all students
+    setFeeCard('peng',  pengCount,  total);
+    setFeeCard('asrama',asramaPaid, asramaResidents);
+    setFeeCard('sakp',  sakpCount,  total);
+
+    // Charts — Carbon g100 palette
+    buildDonut('chart-status',
+      ['Bayar Penuh', 'Sebahagian', 'Belum Bayar'],
+      [fullPaid, partial, unpaid],
+      ['#42be65', '#f1c21b', '#fa4d56']
+    );
+
+    buildBar('chart-fees',
+      ['Yuran Pengajian', 'Yuran SAKP'],
+      [pengCount, sakpCount],
+      ['#4589ff', '#be95ff']
+    );
+
+    // Asrama pie chart — residents only
+    buildPie('chart-fee-pie',
+      ['Sudah Bayar Asrama', 'Belum Bayar Asrama'],
+      [asramaPaid, asramaUnpaid],
+      ['#42be65', '#fa4d56']
+    );
+
+    const progMap = {};
+    allRows.forEach(r => {
+      if (!r.program) return;
+      if (!progMap[r.program]) progMap[r.program] = { paid: 0, total: 0 };
+      progMap[r.program].total++;
+      if (r.status === 'Bayar Penuh') progMap[r.program].paid++;
+    });
+    const sortedProgs = Object.entries(progMap)
+      .sort((a, b) => b[1].paid - a[1].paid).slice(0, 12);
+    buildHBar('chart-prog',
+      sortedProgs.map(e => e[0]),
+      sortedProgs.map(e => e[1].paid),
+      '#4589ff'
+    );
+
+    // Asrama by program — stacked bar: paid vs unpaid
+    const asramaProgMap = {};
+    allRows.filter(r => r.inAsrama && r.program).forEach(r => {
+      if (!asramaProgMap[r.program]) asramaProgMap[r.program] = { paid: 0, unpaid: 0 };
+      if (r.asrama === true)  asramaProgMap[r.program].paid++;
+      else                    asramaProgMap[r.program].unpaid++;
+    });
+    const sortedAsramaProgs = Object.entries(asramaProgMap)
+      .sort((a, b) => (b[1].paid + b[1].unpaid) - (a[1].paid + a[1].unpaid))
+      .slice(0, 12);
+    buildStackedBar('chart-asrama-prog',
+      sortedAsramaProgs.map(e => e[0]),
+      sortedAsramaProgs.map(e => e[1].paid),
+      sortedAsramaProgs.map(e => e[1].unpaid)
+    );
+
+    // Tab counts
+    setText('tab-count-all',     total);
+    setText('tab-count-paid',    fullPaid);
+    setText('tab-count-partial', partial);
+    setText('tab-count-unpaid',  unpaid);
+
+    // Alert banners
+    buildAlertBanner('unpaid',
+      allRows.filter(r => r.status === 'Belum Bayar'),
+      `Pelajar Belum Bayar Langsung — ${unpaid} pelajar`
+    );
+    buildAlertBanner('partial',
+      allRows.filter(r => r.status === 'Sebahagian'),
+      `Pelajar Bayar Sebahagian — ${partial} pelajar`
+    );
+
+    const ts = 'Data dimuatkan pada: ' + new Date().toLocaleString('ms-MY');
+    setText('last-updated', ts);
+    setText('last-updated-bottom', ts);
+
+    document.getElementById('loader').style.display  = 'none';
+    document.getElementById('content').style.display = 'block';
+
+    renderTable();
+
+  } catch (err) {
+    showError(`<strong>Ralat memproses data</strong><br>${esc(err.message)}<br><br>
+      Pastikan format CSV betul dan cuba semula.`);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  SET FEE CARD
+// ═══════════════════════════════════════════════════════════════════
+function setFeeCard(key, count, total) {
+  const pctVal = total ? Math.round(count / total * 100) : 0;
+  const label  = key === 'asrama' ? 'pelajar asrama' : 'pelajar';
+  setText(`f-${key}-pct`, pctVal + '%');
+  setText(`f-${key}-det`, `${count} daripada ${total} ${label} sudah bayar`);
+  document.getElementById(`f-${key}-bar`).style.width = pctVal + '%';
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  TABLE RENDERING
+// ═══════════════════════════════════════════════════════════════════
+function renderTable() {
+  const tbody = document.getElementById('tbl-body');
+  const start = (curPage - 1) * PER_PAGE;
+  const page  = filtered.slice(start, start + PER_PAGE);
+
+  tbody.innerHTML = page.map((r, i) => {
+    const statusBadge =
+      r.status === 'Bayar Penuh' ? '<span class="cds-tag cds-tag-green">✓ Bayar Penuh</span>' :
+      r.status === 'Sebahagian'  ? '<span class="cds-tag cds-tag-yellow">◑ Sebahagian</span>' :
+                                   '<span class="cds-tag cds-tag-red">✗ Belum Bayar</span>';
+
+    const tick = paid => paid === null
+      ? '<span style="font-size:11px;color:var(--cds-text-placeholder)">N/A</span>'
+      : paid
+        ? '<span class="cds-tag cds-tag-green" style="font-size:11px">✓</span>'
+        : '<span class="cds-tag cds-tag-red"   style="font-size:11px">–</span>';
+
+    const icFmt = r.ic.length === 12
+      ? r.ic.slice(0,6) + '-' + r.ic.slice(6,8) + '-' + r.ic.slice(8)
+      : r.ic || '–';
+
+    return `<tr>
+      <td style="color:var(--cds-text-placeholder);font-size:11px">${start + i + 1}</td>
+      <td class="mono">${esc(r.matrik) || '–'}</td>
+      <td class="mono">${esc(icFmt)}</td>
+      <td>${esc(r.nama) || '–'}</td>
+      <td style="color:var(--cds-text-secondary)">${esc(r.program) || '–'}</td>
+      <td style="text-align:center">${tick(r.pengajian)}</td>
+      <td style="text-align:center">${tick(r.asrama)}</td>
+      <td style="text-align:center">${tick(r.sakp)}</td>
+      <td style="text-align:center">${statusBadge}</td>
+    </tr>`;
+  }).join('');
+
+  setText('result-count', `${filtered.length} pelajar`);
+  buildPagination();
+}
+
+function buildPagination() {
+  const total = filtered.length;
+  const pages = Math.ceil(total / PER_PAGE);
+  const pg    = document.getElementById('pagination');
+
+  if (pages <= 1) {
+    pg.innerHTML = `<span class="cds-pg-info">${total} pelajar</span>`;
+    return;
+  }
+
+  let html = `<span class="cds-pg-info">Halaman ${curPage} / ${pages} &nbsp;(${total} pelajar)</span>`;
+  html += `<button class="cds-pg-btn" onclick="goPage(${curPage - 1})" ${curPage <= 1 ? 'disabled' : ''}>‹</button>`;
+
+  const start = Math.max(1, curPage - 2);
+  const end   = Math.min(pages, curPage + 2);
+  if (start > 1) html += `<button class="cds-pg-btn" onclick="goPage(1)">1</button>` + (start > 2 ? '<span class="cds-pg-ellipsis">…</span>' : '');
+  for (let p = start; p <= end; p++) {
+    html += `<button class="cds-pg-btn ${p === curPage ? 'active' : ''}" onclick="goPage(${p})">${p}</button>`;
+  }
+  if (end < pages) html += (end < pages - 1 ? '<span class="cds-pg-ellipsis">…</span>' : '') + `<button class="cds-pg-btn" onclick="goPage(${pages})">${pages}</button>`;
+  html += `<button class="cds-pg-btn" onclick="goPage(${curPage + 1})" ${curPage >= pages ? 'disabled' : ''}>›</button>`;
+
+  pg.innerHTML = html;
+}
+
+function goPage(p) {
+  const pages = Math.ceil(filtered.length / PER_PAGE);
+  if (p < 1 || p > pages) return;
+  curPage = p;
+  renderTable();
+  document.querySelector('.cds-data-table-wrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function applyFilter() {
+  // Strip dashes, spaces, quotes for flexible matching
+  const raw  = document.getElementById('search').value.trim();
+  const q    = raw.toLowerCase().replace(/[-\s]/g, '');
+  const prog = document.getElementById('filter-prog').value;
+  const stat = document.getElementById('filter-status').value;
+
+  const tabStatus = curTab === 'paid' ? 'Bayar Penuh' : curTab === 'partial' ? 'Sebahagian' : curTab === 'unpaid' ? 'Belum Bayar' : '';
+  const effectiveStat = tabStatus || stat;
+
+  filtered = allRows.filter(r => {
+    if (q) {
+      const nama   = (r.nama   || '').toLowerCase();
+      const matrik = (r.matrik || '').toLowerCase().replace(/[-\s]/g, '');
+      const ic     = (r.ic     || '').replace(/[-\s]/g, '');
+      const icRaw  = (r.icRaw  || '').replace(/[-\s]/g, '');
+      const qClean = q.replace(/\s/g, '');
+      // Match: IC starts-with or contains, matrik starts-with or contains, name contains
+      const matchQ =
+        ic.startsWith(qClean) || ic.includes(qClean) ||
+        icRaw.startsWith(qClean) || icRaw.includes(qClean) ||
+        matrik.startsWith(qClean) || matrik.includes(qClean) ||
+        nama.includes(raw.toLowerCase());
+      if (!matchQ) return false;
+    }
+    const matchP = !prog || r.program === prog;
+    const matchS = !effectiveStat || r.status === effectiveStat;
+    return matchP && matchS;
+  });
+
+  curPage = 1;
+  renderTable();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════════════════════════════
+function setTab(tab) {
+  curTab = tab;
+  ['all','paid','partial','unpaid'].forEach(t => {
+    const btn = document.getElementById('tab-' + t);
+    btn.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+  });
+  const statusMap = { all: '', paid: 'Bayar Penuh', partial: 'Sebahagian', unpaid: 'Belum Bayar' };
+  document.getElementById('filter-status').value = statusMap[tab];
+  applyFilter();
+  document.getElementById('students').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  ALERT BANNERS
+// ═══════════════════════════════════════════════════════════════════
+function buildAlertBanner(type, rows, title) {
+  setText('alert-title-' + type, title);
+  const grid = document.getElementById('alert-grid-' + type);
+  if (!rows.length) {
+    grid.innerHTML = '<span class="cds-alert-empty">✅ Tiada pelajar dalam kategori ini.</span>';
+    return;
+  }
+  grid.innerHTML = rows.map(r => {
+    const dot = type === 'partial' ? 'warning' : '';
+    return `<div class="cds-alert-chip">
+      <span class="cds-alert-dot ${dot}"></span>
+      <span class="cds-alert-name" title="${esc(r.nama)}">${esc(r.nama) || '–'}</span>
+      <span class="cds-alert-prog">${esc(r.program) || '–'}</span>
+    </div>`;
+  }).join('');
+}
+
+function toggleAlert(type) {
+  const grid   = document.getElementById('alert-grid-' + type);
+  const toggle = document.getElementById('alert-toggle-' + type);
+  grid.classList.toggle('hidden');
+  toggle.classList.toggle('collapsed');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  CHART BUILDERS — Carbon g100 chart defaults
+// ═══════════════════════════════════════════════════════════════════
+const CDSChartDefaults = {
+  color: '#c6c6c6',
+  gridColor: '#393939',
+  font: { family: "'IBM Plex Sans','Helvetica Neue',Arial,sans-serif", size: 11 }
+};
+
+function buildDonut(id, labels, data, colors) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: 'doughnut',
+    data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 2, borderColor: '#161616' }] },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      cutout: '64%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { font: CDSChartDefaults.font, color: CDSChartDefaults.color, boxWidth: 10, padding: 12 }
+        },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} pelajar` } }
+      }
+    }
+  });
+}
+
+function buildBar(id, labels, data, colors) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: { labels, datasets: [{ data, backgroundColor: colors, borderRadius: 2 }] },
+    options: {
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { font: CDSChartDefaults.font, color: CDSChartDefaults.color, stepSize: 1 }, grid: { color: CDSChartDefaults.gridColor }, border: { color: CDSChartDefaults.gridColor } },
+        x: { ticks: { font: CDSChartDefaults.font, color: CDSChartDefaults.color }, grid: { display: false }, border: { color: CDSChartDefaults.gridColor } }
+      }
+    }
+  });
+}
+
+function buildPie(id, labels, data, colors) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: 'pie',
+    data: {
+      labels,
+      datasets: [{
+        data,
+        backgroundColor: colors,
+        borderColor: '#161616',
+        borderWidth: 2,
+        hoverOffset: 8
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            font: CDSChartDefaults.font,
+            color: CDSChartDefaults.color,
+            boxWidth: 10,
+            padding: 12
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => {
+              const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+              const pct   = total ? Math.round(ctx.parsed / total * 100) : 0;
+              return ` ${ctx.label}: RM ${ctx.parsed.toLocaleString('ms-MY', {minimumFractionDigits:2})} (${pct}%)`;
+            }
+          }
+        }
+      }
+    }
+  });
+}
+
+function buildHBar(id, labels, data, color) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: { labels, datasets: [{ label: 'Bayar Penuh', data, backgroundColor: color + 'bb', borderRadius: 2 }] },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { beginAtZero: true, ticks: { font: CDSChartDefaults.font, color: CDSChartDefaults.color, stepSize: 1 }, grid: { color: CDSChartDefaults.gridColor }, border: { color: CDSChartDefaults.gridColor } },
+        y: { ticks: { font: CDSChartDefaults.font, color: CDSChartDefaults.color }, grid: { display: false }, border: { color: CDSChartDefaults.gridColor } }
+      }
+    }
+  });
+}
+
+function buildStackedBar(id, labels, paidData, unpaidData) {
+  if (charts[id]) charts[id].destroy();
+  charts[id] = new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [
+        { label: 'Sudah Bayar', data: paidData,   backgroundColor: '#42be65bb', borderRadius: 2 },
+        { label: 'Belum Bayar', data: unpaidData, backgroundColor: '#fa4d56bb', borderRadius: 2 }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: true,
+      plugins: {
+        legend: {
+          display: true,
+          position: 'top',
+          labels: { font: CDSChartDefaults.font, color: CDSChartDefaults.color, boxWidth: 10, padding: 10 }
+        }
+      },
+      scales: {
+        x: { stacked: true, beginAtZero: true, ticks: { font: CDSChartDefaults.font, color: CDSChartDefaults.color, stepSize: 1 }, grid: { color: CDSChartDefaults.gridColor }, border: { color: CDSChartDefaults.gridColor } },
+        y: { stacked: true, ticks: { font: CDSChartDefaults.font, color: CDSChartDefaults.color }, grid: { display: false }, border: { color: CDSChartDefaults.gridColor } }
+      }
+    }
+  });
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  UTILS
+// ═══════════════════════════════════════════════════════════════════
+function setText(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = val;
+}
+function pct(n, t, label) {
+  return t ? Math.round(n / t * 100) + '% daripada ' + (label || 'jumlah pelajar') : '–';
+}
+function fmt(n) {
+  return Number(n).toLocaleString('ms-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+function esc(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  EXPORT UNPAID LIST TO CSV
+// ═══════════════════════════════════════════════════════════════════
+function exportUnpaid() {
+  // Export rows that match current filter that are "Belum Bayar"
+  const target = filtered.filter(r => r.status === 'Belum Bayar');
+
+  if (!target.length) {
+    setText('export-info', '✅ Tiada pelajar "Belum Bayar" dalam paparan semasa.');
+    return;
+  }
+
+  const header = ['Bil', 'No. Matrik', 'No. IC', 'Nama', 'Program', 'Pengajian', 'Asrama', 'SAKP', 'Status'];
+  const rows   = target.map((r, i) => {
+    const icFmt = r.ic.length === 12
+      ? r.ic.slice(0,6) + '-' + r.ic.slice(6,8) + '-' + r.ic.slice(8)
+      : r.ic || '';
+    const asramaVal = r.asrama === null ? 'N/A' : r.asrama ? 'Bayar' : 'Belum';
+    return [
+      i + 1,
+      r.matrik || '',
+      icFmt,
+      r.nama   || '',
+      r.program || '',
+      r.pengajian ? 'Bayar' : 'Belum',
+      asramaVal,
+      r.sakp ? 'Bayar' : 'Belum',
+      r.status
+    ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+  });
+
+  const csv    = [header.join(','), ...rows].join('\r\n');
+  const bom    = '\uFEFF'; // UTF-8 BOM so Excel opens correctly
+  const blob   = new Blob([bom + csv], { type: 'text/csv;charset=utf-8;' });
+  const url    = URL.createObjectURL(blob);
+  const a      = document.createElement('a');
+  a.href       = url;
+  a.download   = `senarai_belum_bayar_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+
+  setText('export-info', `⬇ ${target.length} pelajar dieksport.`);
+}
+</script>
+
+</body>
+</html>
